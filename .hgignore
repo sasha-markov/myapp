@@ -1,0 +1,16 @@
+syntax: glob
+
+.ipynb_checkpoints/
+.*_cache/
+__pycache__/
+*.log
+*.log.*
+
+dist/
+instance/
+output/
+docs/_build/
+trash/
+
+syntax: regexp
+.*~$

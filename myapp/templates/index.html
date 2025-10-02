@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Select your passport</h1>
+
+<div>
+
+  <form up-autosubmit="true" novalidate=""
+        up-target="#passports"
+        action="{{ url_for('passports') }}" method="get">
+
+    <fieldset>
+      <div>
+        <label for="passport">Passport</label>
+        <input id="passport" name="query" type="search"
+               up-watch-delay="500" up-active
+               {% if context +%}
+                 value="{{ context|e }}"
+               {% endif %}
+               />
+      </div>
+    </fieldset>
+
+  </form>
+
+  <div id="passports">
+    {{ context|e }}
+  </div>
+
+</div>
+
+{% endblock %}

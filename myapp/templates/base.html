@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+
+  <head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+	  content="width=device-width, initial-scale=1.0">
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='unpoly.css') }}"
+      >
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='neat.css') }}"
+      >
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+      >
+
+    <script
+      src="{{ url_for('static', filename='unpoly.css') }}">
+    </script>
+
+    <script
+      src="{{ url_for('static', filename='unpoly.js') }}">
+    </script>
+
+    <script
+      src="{{ url_for('static', filename='aeromenu.js') }}">
+    </script>
+
+    <link
+      rel="icon"
+      href="{{ url_for('static', filename='favicon.png') }}"
+      >
+
+    <title>{% block title %}{% endblock %} – My App</title>
+
+  </head>
+
+  <body>
+
+    {% block beforeContent %}{% endblock %}
+
+    <main>
+
+      {% block content %}{% endblock %}
+
+    </main>
+
+    {% block footer %}{% endblock %}
+
+  </body>
+
+</html>

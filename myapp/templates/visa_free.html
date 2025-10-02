@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Visa free countries</h1>
+
+{% for continent in countries.keys() %}
+
+<h2>{{ continent }}</h2>
+<ul>
+  {% for country in countries[continent] %}
+  <li>{{ country }}</li>
+  {% endfor %}
+</ul>
+
+{% endfor %}
+
+{% endblock %}
