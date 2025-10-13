@@ -1,0 +1,76 @@
+:root {
+  --spacing-xs: 2vh;
+  --spacing-s: .4rem;
+  --spacing-m: 1rem;
+  --spacing-l: 2rem;
+  --spacing-xl: 4rem;
+  --spacing-xxl: calc(0.5rem + 4vw);
+
+  font-size: 110%;
+}
+
+a {
+  color: revert;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .18em;
+  transition: all ease-out .15s;
+}
+
+fieldset {
+  border: none;
+}
+
+input {
+  display: block;
+  font: inherit;
+  margin-left: var(--spacing-s);
+}
+
+ol {
+  list-style-type: none;
+}
+
+.back-link {
+  display: inline-flex;
+  margin-block-start: var(--spacing-s);
+  position: relative;
+}
+
+.back-link::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -0.6em;
+  width: .4375em;
+  height: .4375em;
+  margin: auto 0;
+  transform: rotate(225deg);
+  border: solid;
+  border-width: .1em .1em 0 0;
+  border-color: var(--accent);
+}
+
+.back-link::after {
+  content: "";
+  position: absolute;
+  top: -14px;
+  right: 0;
+  bottom: -14px;
+  left: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space, var(--spacing-s));
+}

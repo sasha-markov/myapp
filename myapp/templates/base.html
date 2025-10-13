@@ -19,7 +19,7 @@
 
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
+      href="{{ url_for('static', filename='custom.css') }}"
       >
 
     <script
@@ -28,10 +28,6 @@
 
     <script
       src="{{ url_for('static', filename='unpoly.js') }}">
-    </script>
-
-    <script
-      src="{{ url_for('static', filename='aeromenu.js') }}">
     </script>
 
     <link
@@ -48,6 +44,8 @@
     {% block beforeContent %}{% endblock %}
 
     <main>
+
+      {% block header %}{% endblock %}
 
       {% block content %}{% endblock %}
 

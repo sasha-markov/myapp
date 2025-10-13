@@ -1,17 +1,32 @@
 {% extends 'base.html' %}
 
+{% block title %}
+{{ passport }} passport | Visa free countries
+{% endblock %}
+
+{% block beforeContent %}
+<span>
+  <a href="javascript:window.history.back();"
+     class="back-link">
+    Back
+  </a>
+</span>
+{% endblock %}
+
 {% block content %}
 
-<h1>Visa free countries</h1>
+<h1>{{ passport }}</h1>
+
+<p>{{ destinations_number }} visa-free destinations</p>
 
 {% for continent in countries.keys() %}
 
-<h2>{{ continent }}</h2>
-<ul>
-  {% for country in countries[continent] %}
+<h2 id="{{ continent|title }}">{{ continent|title }}</h2>
+<ol class="twocol">
+  {% for country in countries[continent]|sort %}
   <li>{{ country }}</li>
   {% endfor %}
-</ul>
+</ol>
 
 {% endfor %}
 

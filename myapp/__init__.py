@@ -1,9 +1,18 @@
+import csv
 import os
+
+from collections import defaultdict, namedtuple
 from logging.config import dictConfig
+from typing import Dict, List
 
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask import Flask, render_template, request
 
+from .data_loader import (
+    COUNTRY_RECORDS,
+    SORTED_COUNTRY_NAMES,
+    VISA_FREE_COUNTRIES,
+)
 
 myapp_log = os.environ.get(
     'MYAPP_LOG', '/var/log/myapp/myapp.log'
@@ -36,6 +45,14 @@ myappConfig = {
 }
 
 
+def convert(pairs):
+    return CountryRecord(code=pairs[0][1], name=pairs[1][1])
+
+def only_names(pairs):
+    return pairs[1][1]
+
+
+
 def create_app(test_config=None):
     # create logging configuration
     dictConfig(myappConfig)
@@ -54,29 +71,53 @@ def create_app(test_config=None):
     else:
         app.config.from_mapping(test_config)
 
-    # from . import mymodule
-    # app.register_blueprint(mymodule.bp)
 
-    # @app.route('/', methods=['GET', 'POST'])
-    # def hello():
-    #     context = None
-    #     return render_template('index.html', context=context)
-
-    @app.get('/passports')
-    def passports():
+    @app.get('/')
+    def get_passports():
         query = request.args.get('query')
-        print(query)
-        return render_template('index.html', context=query)
+        all_countries = SORTED_COUNTRY_NAMES
+        search_results = []
+
+        if query:
+            normalized_query = query.lower().strip()
+            search_results = [
+                country_name
+                for country_name in all_countries
+                if country_name.lower().startswith(
+                        normalized_query
+                )
+            ]
+
+        return render_template(
+            'index.html',
+            search_query=query,
+            search_results=search_results,
+            passports=all_countries
+        )
 
 
-    @app.get('/countries')
+    @app.get('/countries/visa_free')
     def visa_free():
         passport = request.args.get('passport')
-        countries = {
-            'South America': ['Argentina', 'Brazil']
-        }
+        countries_codes = VISA_FREE_COUNTRIES.get(passport, [])
+
+        countries_by_region = defaultdict(list)
+        for country_code in countries_codes:
+            country_rec = COUNTRY_RECORDS.get(country_code)
+            if country_rec:
+                countries_by_region[country_rec.region].append(
+                    country_rec.name
+                )
+
+        sorted_dict = dict(sorted(
+            countries_by_region.items(), key=lambda item: item[0]
+        ))
+
         return render_template(
-            'visa_free.html', countries=countries
+            'visa_free.html',
+            passport=passport,
+            destinations_number=len(countries_codes),
+            countries=sorted_dict,
         )
 
     return app

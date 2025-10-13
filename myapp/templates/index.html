@@ -1,22 +1,26 @@
 {% extends 'base.html' %}
 
+{% block title %}Passport Index Data{% endblock %}
+
+{% block header %}
+<h1>Select your passport</h1>
+{% endblock %}
+
 {% block content %}
 
-<h1>Select your passport</h1>
-
-<div>
+<div style="max-width: 450px;">
 
   <form up-autosubmit="true" novalidate=""
         up-target="#passports"
-        action="{{ url_for('passports') }}" method="get">
+        action="{{ url_for('get_passports') }}" method="get">
 
     <fieldset>
-      <div>
-        <label for="passport">Passport</label>
+      <div class="stack">
+        <label for="passport">Type to search</label>
         <input id="passport" name="query" type="search"
                up-watch-delay="500" up-active
-               {% if context +%}
-                 value="{{ context|e }}"
+               {% if search_query +%}
+                 value="{{ search_query|e }}"
                {% endif %}
                />
       </div>
@@ -25,7 +29,21 @@
   </form>
 
   <div id="passports">
-    {{ context|e }}
+    <ol class="stack" style="--space: .2rem;">
+      {% if search_results %}
+        {% for country in search_results %}
+      <li><a href="{{ url_for('visa_free', passport=country) }}">
+          {{ country|e }}
+      </a></li>
+        {% endfor %}
+      {% else %}
+        {% for country in passports %}
+      <li><a href="{{ url_for('visa_free', passport=country) }}">
+          {{ country|e }}
+      </a></li>
+        {% endfor %}
+      {% endif %}
+    </ol>
   </div>
 
 </div>
