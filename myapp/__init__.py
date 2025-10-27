@@ -1,9 +1,7 @@
-import csv
 import os
 
-from collections import defaultdict, namedtuple
+from collections import defaultdict
 from logging.config import dictConfig
-from typing import Dict, List
 
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask import Flask, render_template, request
@@ -45,14 +43,6 @@ myappConfig = {
 }
 
 
-def convert(pairs):
-    return CountryRecord(code=pairs[0][1], name=pairs[1][1])
-
-def only_names(pairs):
-    return pairs[1][1]
-
-
-
 def create_app(test_config=None):
     # create logging configuration
     dictConfig(myappConfig)
@@ -71,7 +61,6 @@ def create_app(test_config=None):
     else:
         app.config.from_mapping(test_config)
 
-
     @app.get('/')
     def get_passports():
         query = request.args.get('query')
@@ -84,7 +73,7 @@ def create_app(test_config=None):
                 country_name
                 for country_name in all_countries
                 if country_name.lower().startswith(
-                        normalized_query
+                    normalized_query
                 )
             ]
 
@@ -92,9 +81,8 @@ def create_app(test_config=None):
             'index.html',
             search_query=query,
             search_results=search_results,
-            passports=all_countries
+            passports=all_countries,
         )
-
 
     @app.get('/countries/visa_free')
     def visa_free():
@@ -109,15 +97,16 @@ def create_app(test_config=None):
                     country_rec.name
                 )
 
-        sorted_dict = dict(sorted(
-            countries_by_region.items(), key=lambda item: item[0]
-        ))
+        sorted_countries_by_region = sorted(
+            countries_by_region.items(),
+            key=lambda item: item[0],
+        )
 
         return render_template(
             'visa_free.html',
             passport=passport,
             destinations_number=len(countries_codes),
-            countries=sorted_dict,
+            countries=dict(sorted_countries_by_region),
         )
 
     return app
