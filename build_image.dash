@@ -4,44 +4,26 @@ MYAPP_VENV="$HOME/venvs/flask-myapp-venv"
 MYAPP_ROOT="$HOME/projects/flask-myapp"
 WHEEL_PATTERN="$MYAPP_ROOT/dist/*.whl"
 
-error_exit() {
-    echo "Error: $1" >&2
-    exit 1
-}
-
 cd "$MYAPP_ROOT"
 
-if [ ! -d "$MYAPP_VENV" ]; then
-    error_exit "Virtual environment '$MYAPP_VENV' not found."
-fi
-
-echo "Activating virtual environment..."
-. "$MYAPP_VENV/bin/activate" || error_exit "Failed to activate virtual environment."
-
-pip freeze > requirements.txt
-
-if [ $? -eq 0 ]; then
-    echo "Successfully generated requirements.txt:"
-    cat requirements.txt
-else
-    error_exit "Error generating requirements.txt"
-fi
-
-WHEEL_FILE=""
+WHEEL_FILE_PATH=""
 for file in $WHEEL_PATTERN; do
     if [ -f "$file" ]; then
-        WHEEL_FILE="$file"
+        WHEEL_FILE_PATH="$file"
         break
     fi
 done
 
-if [ -z "$WHEEL_FILE" ]; then
-    error_exit "No wheel file found matching '$WHEEL_PATTERN'."
+if [ -z "$WHEEL_FILE_PATH" ]; then
+    echo "No wheel file found matching '$WHEEL_PATTERN'."
+    exit 1
 fi
 
-echo $WHEEL_FILE
+echo $WHEEL_FILE_PATH
 
-# if [[ -f "${WHEEL_FILE[0]}" ]]; then
-#     docker build --build-arg WHEEL_FILE="${WHEEL_FILE[0]}" .
-# fi
-# echo "Build process complete."
+if [ -f "$WHEEL_FILE_PATH" ]; then
+    echo "${WHEEL_FILE_PATH##*/}"
+    docker build --no-cache \
+           --build-arg WHEEL_FILE="${WHEEL_FILE_PATH##*/}" -t myapp:latest .
+    echo "Build process complete."
+fi

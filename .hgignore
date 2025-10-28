@@ -12,6 +12,5 @@ output/
 docs/_build/
 trash/
 
-requirements.txt
 syntax: regexp
 .*~$
