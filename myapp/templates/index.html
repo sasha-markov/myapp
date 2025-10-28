@@ -36,7 +36,7 @@
           {{ country|e }}
       </a></li>
         {% endfor %}
-      {% else %}
+      {% elif search_results == None %}
         {% for country in passports %}
       <li><a href="{{ url_for('visa_free', passport=country) }}">
           {{ country|e }}

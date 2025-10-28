@@ -1,5 +1,4 @@
 import os
-
 from collections import defaultdict
 from logging.config import dictConfig
 
@@ -65,7 +64,7 @@ def create_app(test_config=None):
     def get_passports():
         query = request.args.get('query')
         all_countries = SORTED_COUNTRY_NAMES
-        search_results = []
+        search_results = None
 
         if query:
             normalized_query = query.lower().strip()

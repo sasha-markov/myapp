@@ -29,16 +29,16 @@ deactivate
 echo "Build process complete."
 
 # Find the newly created wheel file in the 'dist' directory.
-shopt -s nullglob
-WHEEL_FILE=("$OUTPUT_DIR"/*.whl)
+# shopt -s nullglob
+# WHEEL_FILE=("$OUTPUT_DIR"/*.whl)
 
-if [[ -f "${WHEEL_FILE[0]}" ]]; then
-  # Change the permissions of the wheel file.
-  # Adjust permissions (e.g., 664, 755) as needed.
-  chmod 644 "${WHEEL_FILE[0]}"
-  echo "Permissions for ${WHEEL_FILE[0]} have been changed to 644."
-  mv "${WHEEL_FILE[0]}" "$UPLOAD_DIR"
-else
-  echo "Error: No wheel file found in the $OUTPUT_DIR directory."
-  exit 1
-fi
+# if [[ -f "${WHEEL_FILE[0]}" ]]; then
+#   # Change the permissions of the wheel file.
+#   # Adjust permissions (e.g., 664, 755) as needed.
+#   chmod 644 "${WHEEL_FILE[0]}"
+#   echo "Permissions for ${WHEEL_FILE[0]} have been changed to 644."
+#   mv "${WHEEL_FILE[0]}" "$UPLOAD_DIR"
+# else
+#   echo "Error: No wheel file found in the $OUTPUT_DIR directory."
+#   exit 1
+# fi
