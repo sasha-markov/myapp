@@ -6,6 +6,11 @@ WHEEL_PATTERN="$MYAPP_ROOT/dist/*.whl"
 
 cd "$MYAPP_ROOT"
 
+# export REGION, PROJECT_ID, REPO_NAME, and IMAGE_NAME variables
+. "$MYAPP_ROOT"/env.dash
+
+TAG=${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${IMAGE_NAME}
+
 WHEEL_FILE_PATH=""
 for file in $WHEEL_PATTERN; do
     if [ -f "$file" ]; then
@@ -14,16 +19,14 @@ for file in $WHEEL_PATTERN; do
     fi
 done
 
-if [ -z "$WHEEL_FILE_PATH" ]; then
+if [ -f "$WHEEL_FILE_PATH" ]; then
+    # Option --no-cache
+    docker build \
+           --build-arg WHEEL_FILE="${WHEEL_FILE_PATH##*/}" \
+           -t "${TAG}" .
+    # docker system prune -f
+    echo "Build process complete."
+else
     echo "No wheel file found matching '$WHEEL_PATTERN'."
     exit 1
-fi
-
-echo $WHEEL_FILE_PATH
-
-if [ -f "$WHEEL_FILE_PATH" ]; then
-    echo "${WHEEL_FILE_PATH##*/}"
-    docker build --no-cache \
-           --build-arg WHEEL_FILE="${WHEEL_FILE_PATH##*/}" -t myapp:latest .
-    echo "Build process complete."
 fi
