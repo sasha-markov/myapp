@@ -1,5 +1,6 @@
 FROM python:3.13-alpine
 
+ENV PORT 80
 ENV APP_HOME=/home/myapp
 WORKDIR ${APP_HOME}
 
@@ -21,4 +22,4 @@ RUN pip install -q ./${WHEEL_FILE} --user \
     && rm ./${WHEEL_FILE}
 
 CMD exec gunicorn --bind :${PORT} --workers 1 --threads 8 \
-    "myapp:create_app()"
+    'myapp:create_app()'

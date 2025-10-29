@@ -1,0 +1,16 @@
+#!/usr/bin/env dash
+
+REGION="southamerica-east1"
+PROJECT_ID="passport-index"
+REPO_NAME="my-repo"
+IMAGE_NAME="myapp:latest"
+
+# docker tag myapp:latest
+
+docker push \
+       ${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${IMAGE_NAME}
+
+gcloud run deploy my-app \
+ --image ${REGION}-docker.pkg.dev/${PROJECT_ID}/${REPO_NAME}/${IMAGE_NAME} \
+ --region ${REGION} \
+ --allow-unauthenticated
