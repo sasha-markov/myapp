@@ -56,7 +56,7 @@ def create_app(test_config=None):
             x_host=1,
             x_prefix=1,
         )
-        # app.config.from_pyfile('config.py', silent=False)
+        app.config.from_prefixed_env()
     else:
         app.config.from_mapping(test_config)
 

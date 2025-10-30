@@ -5,7 +5,7 @@ import os
 from collections import namedtuple
 from typing import Dict, List
 
-# APP_HOME = '/home/markov/projects/flask-myapp/myapp'
+# APP_HOME = '/home/markov/projects/flask-myapp'
 APP_HOME = ('/home/myapp')
 COUNTRY_LISTS_FILE = os.path.join(APP_HOME, 'country_lists.csv')
 RANK_BY_YEAR_FILE = os.path.join(APP_HOME, 'rank_by_year.csv')

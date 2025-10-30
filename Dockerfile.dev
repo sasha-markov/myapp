@@ -1,3 +1,5 @@
+# syntax=docker/dockerfile:1.2
+
 FROM python:3.13-alpine
 
 ENV PORT 80
@@ -18,7 +20,7 @@ RUN pip install --no-cache-dir -r requirements.txt --user
 ARG WHEEL_FILE
 
 COPY dist/${WHEEL_FILE} ./${WHEEL_FILE}
-COPY myapp/*.csv ./
+COPY *.csv ./
 RUN pip install -q ./${WHEEL_FILE} --user \
     && rm ./${WHEEL_FILE}
 

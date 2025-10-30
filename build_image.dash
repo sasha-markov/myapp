@@ -4,6 +4,9 @@ MYAPP_VENV="$HOME/venvs/flask-myapp-venv"
 MYAPP_ROOT="$HOME/projects/flask-myapp"
 WHEEL_PATTERN="$MYAPP_ROOT/dist/*.whl"
 
+DOCKER_BUILDKIT=1
+export DOCKER_BUILDKIT
+
 cd "$MYAPP_ROOT"
 
 # export REGION, PROJECT_ID, REPO_NAME, and IMAGE_NAME variables
@@ -21,10 +24,10 @@ done
 
 if [ -f "$WHEEL_FILE_PATH" ]; then
     # Option --no-cache
-    docker build \
+    docker build --no-cache -f ${MYAPP_ROOT}/Dockerfile.dev \
            --build-arg WHEEL_FILE="${WHEEL_FILE_PATH##*/}" \
            -t "${TAG}" .
-    # docker system prune -f
+    docker system prune -f
     echo "Build process complete."
 else
     echo "No wheel file found matching '$WHEEL_PATTERN'."
