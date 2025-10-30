@@ -1,0 +1,10 @@
+# 1. Ignore EVERYTHING
+**
+
+# 2. ALLOW the essential files needed for the build (the "allow-list")
+!Dockerfile
+!Dockerfile.dev
+!dist/*
+!requirements.txt
+!rank_by_year.csv
+!country_lists.csv

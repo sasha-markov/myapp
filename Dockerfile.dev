@@ -13,6 +13,7 @@ ENV HOME ${APP_HOME}
 ENV PATH ${APP_HOME}/.local/bin:${PATH}
 
 USER nobody
+COPY --chown=nobody:nobody *.csv ./
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt --user
@@ -20,7 +21,6 @@ RUN pip install --no-cache-dir -r requirements.txt --user
 ARG WHEEL_FILE
 
 COPY dist/${WHEEL_FILE} ./${WHEEL_FILE}
-COPY *.csv ./
 RUN pip install -q ./${WHEEL_FILE} --user \
     && rm ./${WHEEL_FILE}
 

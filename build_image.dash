@@ -24,7 +24,7 @@ done
 
 if [ -f "$WHEEL_FILE_PATH" ]; then
     # Option --no-cache
-    docker build --no-cache -f ${MYAPP_ROOT}/Dockerfile.dev \
+    docker build --no-cache -f ${MYAPP_ROOT}/Dockerfile \
            --build-arg WHEEL_FILE="${WHEEL_FILE_PATH##*/}" \
            -t "${TAG}" .
     docker system prune -f
